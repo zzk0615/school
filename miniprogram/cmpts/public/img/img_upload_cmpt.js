@@ -83,48 +83,25 @@ Component({
 	methods: {
 		async _refreshDisplayImgList() {
 			try {
-				console.log('=== _refreshDisplayImgList 开始 ===');
-				console.log('原始imgList:', this.data.imgList);
-				
 				const list = Array.isArray(this.data.imgList) ? this.data.imgList.slice() : [];
 				const cloudIds = [];
 				const cloudIdx = [];
 				for (let i = 0; i < list.length; i++) {
 					const v = list[i];
-					console.log(`检查第${i}个图片URL:`, v);
 					if (typeof v === 'string' && v.indexOf('cloud://') === 0) {
-						console.log(`第${i}个是云存储URL:`, v);
 						cloudIds.push(v);
 						cloudIdx.push(i);
-					} else if (typeof v === 'string' && v.includes('/projects/bbs/pages/')) {
-						console.error(`第${i}个包含错误的前缀:`, v);
-						// 移除错误的前缀
-						const correctedUrl = v.replace('/projects/bbs/pages/default/index/', '');
-						console.log(`修正后的URL:`, correctedUrl);
-						list[i] = correctedUrl;
-						if (correctedUrl.indexOf('cloud://') === 0) {
-							cloudIds.push(correctedUrl);
-							cloudIdx.push(i);
-						}
 					}
 				}
-				
-				console.log('需要转换的cloudIds:', cloudIds);
-				
 				if (cloudIds.length > 0) {
 					const res = await wx.cloud.getTempFileURL({ fileList: cloudIds });
-					console.log('云函数返回结果:', res);
 					const urls = (res && res.fileList) ? res.fileList.map(it => it.tempFileURL || '') : [];
-					console.log('转换后的URLs:', urls);
 					for (let j = 0; j < cloudIdx.length; j++) {
 						list[cloudIdx[j]] = urls[j] || list[cloudIdx[j]];
 					}
 				}
-				
-				console.log('最终的displayImgList:', list);
 				this.setData({ displayImgList: list });
 			} catch (e) {
-				console.error('_refreshDisplayImgList 错误:', e);
 				this.setData({ displayImgList: Array.isArray(this.data.imgList) ? this.data.imgList : [] });
 			}
 		},

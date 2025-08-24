@@ -1,7 +1,202 @@
 const pageHelper = require('../../../helper/page_helper');
-const posterCmptHelper = require('../../public/poster/poster_cmpt_helper.js');
-const FavBiz = require('../../../comm/biz/fav_biz.js');
-const FootBiz = require('../../../comm/biz/foot_biz.js');
+const cloudHelper = require('../../../helper/cloud_helper.js');
+const cacheHelper = require('../../../helper/cache_helper.js');
+const timeHelper = require('../../../helper/time_helper.js');
+
+// 内嵌FavBiz功能
+class FavBiz {
+	static async isFav(that, oid, type = '') {
+		if (!oid) return;
+
+		that.setData({
+			isFav: -1
+		});
+
+		// 异步获取是否收藏
+		let params = {
+			oid,
+			type
+		};
+		cloudHelper.callCloudSumbit('fav/is_fav', params, { title: 'bar' }).then(result => {
+			that.setData({
+				isFav: result.data.isFav
+			});
+		}).catch(error => { })
+	}
+
+	static async updateFav(that, oid, isFav, type, title) {
+		let path = pageHelper.getCurrentPageUrlWithArgs();
+		if (!oid || !path || !title || !type) return;
+
+		let params = {
+			oid,
+			title,
+			type,
+			path
+		}
+		let opts = {
+			title: (isFav == 0) ? '收藏中' : '取消中'
+		}
+		try {
+			let result = await cloudHelper.callCloudSumbit('fav/update', params, opts);
+			that.setData({
+				isFav: result.data.isFav,
+			});
+		} catch (e) {
+			console.log(e);
+		}
+	}
+}
+
+// 内嵌FootBiz功能
+class FootBiz {
+	static addFoot(type, title, size = 60, expire = 86400 * 365 * 3) {
+		let path = pageHelper.getCurrentPageUrlWithArgs();
+		if (!path || !title || !type) return [];
+
+		let foot = cacheHelper.get('CACHE_FOOT', []);
+
+		//查询是否存在 并删除
+		for (let k = 0; k < foot.length; k++) {
+			if (path == foot[k].path)
+				foot.splice(k, 1);
+		}
+
+		// 加到头部
+		let val = {
+			path,
+			type,
+			title,
+			time: timeHelper.time()
+		}
+		foot.unshift(val);
+
+		// 判断个数， 多的删除
+		if (foot.length > size)
+			foot.splice(foot.length - 1, 1);
+
+		// 存缓存
+		cacheHelper.set('CACHE_FOOT', foot, expire);
+
+		return foot;
+	}
+}
+
+// 内嵌poster配置函数
+async function configPoster({
+	cover,
+	title,
+	desc,
+	qr,
+    bg = '',
+    user = '',
+    avatar = '' //头像
+}) {
+	if (cover && cover.startsWith('cloud'))
+		cover = await cloudHelper.getTempFileURLOne(cover);
+
+	if (qr && qr.startsWith('cloud'))
+		qr = await cloudHelper.getTempFileURLOne(qr);
+
+    if (avatar && avatar.startsWith('cloud'))
+        avatar = await cloudHelper.getTempFileURLOne(avatar);
+
+	let posterConfig = {
+		width: 480, // rpx
+		height: 650,
+		backgroundColor: '#eeeeee'
+	};
+	if (bg) posterConfig.backgroundColor = bg;
+
+	let blocks = [];
+	blocks = [{
+		x: 30,
+		y: 30,
+		backgroundColor: '#ffffff',
+		width: 420,
+		height: 590,
+		borderRadius: 20
+	}];
+
+	let texts = [];
+	texts = [{
+		x: 50,
+		y: 350,
+		text: title,
+		width: 360,
+		lineNum: 2,
+		lineHeight: 40,
+		fontSize: 26,
+		color: '#000000',
+		textAlign: 'left',
+		zIndex: 9999
+	},
+	{
+		x: 55,
+		y: 510,
+		text: '长按识别小程序码',
+		fontSize: 18,
+		color: '#aaaaaa',
+		zIndex: 9999
+	}, {
+		x: 55,
+		y: 540,
+		text: desc,
+		fontSize: 18,
+		color: '#aaaaaa',
+		zIndex: 9999
+	}];
+
+    if (user) {
+        texts.push({
+            x: 55,
+            y: 480,
+            text: user,
+            fontSize: 18,
+            color: bg,
+            zIndex: 9999
+        });
+    }
+
+	let images = [];
+	if (cover) {
+		images.push({ // 底图
+			x: 40,
+			y: 40,
+			url: cover,
+			width: 400,
+			height: 260,
+			zIndex: 999
+		});
+	}
+
+	if (qr) {
+		images.push({ // 小程序码
+			x: 310,
+			y: 460,
+			url: qr,
+			width: 120,
+			height: 120
+		});
+	}
+
+    if (avatar) {
+        images.push({ // 头像
+            x: 343,
+            y: 493,
+            url: avatar,
+            width: 54,
+            height: 54,
+            borderRadius: 54
+        });
+    }
+
+	posterConfig.texts = texts;
+	posterConfig.blocks = blocks
+	posterConfig.images = images;
+
+	return posterConfig;
+}
 
 Component({
 	options: {
@@ -138,7 +333,7 @@ Component({
 
 			if (this.data.doShare) {
 
-				let posterConfig = await posterCmptHelper.config1({
+				let posterConfig = await configPoster({
 					cover: this.data.cover,
 					title: this.data.title,
 					desc: this.data.desc,

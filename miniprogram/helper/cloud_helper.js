@@ -284,29 +284,11 @@ async function dataList(that, listName, route, params, options, isReverse = fals
 async function getTempFileURLOne(fileID) {
 	if (!fileID) return '';
 
-	console.log('=== getTempFileURLOne 开始 ===');
-	console.log('输入fileID:', fileID);
-	
-	// 检查是否已经包含错误的前缀
-	if (fileID.includes('/projects/bbs/pages/')) {
-		console.error('检测到错误的路径前缀:', fileID);
-		// 移除错误的前缀
-		fileID = fileID.replace('/projects/bbs/pages/default/index/', '');
-		console.log('修正后的fileID:', fileID);
-	}
-
 	let result = await wx.cloud.getTempFileURL({
 		fileList: [fileID],
 	})
-	
-	console.log('云函数返回结果:', result);
-	
-	if (result && result.fileList && result.fileList[0] && result.fileList[0].tempFileURL) {
-		console.log('返回的tempFileURL:', result.fileList[0].tempFileURL);
+	if (result && result.fileList && result.fileList[0] && result.fileList[0].tempFileURL)
 		return result.fileList[0].tempFileURL;
-	}
-	
-	console.log('=== getTempFileURLOne 结束 ===');
 	return '';
 }
 
