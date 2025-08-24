@@ -1,0 +1,227 @@
+/* 编辑器标签页 */
+.editor-tab {
+	width: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	position: fixed;
+	top: 0;
+	z-index: 999;
+	line-height: 3;
+	height: 70rpx;
+	margin-top: 40rpx;
+	background: #fff;
+	border-bottom: 1rpx solid #e9ecef;
+}
+
+.editor-tab .item.cur::after {
+	width: 100%;
+	position: absolute;
+	bottom: 0;
+	left: 0;
+	height: 4rpx;
+	content: '';
+	background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+	border-radius: 2rpx;
+}
+
+/* 图标字体 */
+.iconfont {
+	font-size: 32rpx;
+	font-style: normal;
+}
+
+/* 编辑器包装器 */
+.editor-wrapper {
+	padding: 24rpx;
+	box-sizing: border-box;
+	background: #fff;
+	border-radius: 12rpx;
+}
+
+/* 编辑器添加包装器 */
+.editor-add-wrapper {
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	margin: 0 auto;
+	font-size: 30rpx;
+	width: 100%;
+	justify-content: center;
+	padding: 32rpx 0;
+}
+
+.editor-add-wrapper .editor-add-wrapper-view {
+	width: 250rpx;
+	line-height: 2;
+	text-align: center;
+	color: #7f8c8d;
+	font-size: 28rpx;
+}
+
+.editor-add-wrapper .iconfont {
+	padding: 20rpx;
+	color: #95a5a6;
+	font-size: 48rpx;
+	box-sizing: border-box;
+	transition: all 0.3s ease;
+}
+
+.editor-add-wrapper .iconfont:active {
+	color: #3498db;
+	transform: scale(1.1);
+}
+
+/* 编辑器节点包装器 */
+.editor-node-wrapper {
+	position: relative;
+	width: 100%;
+	margin-top: 16rpx;
+	margin-bottom: 16rpx;
+	border: 2rpx dashed #e9ecef;
+	background: #fafbfc;
+	border-radius: 12rpx;
+	transition: all 0.3s ease;
+}
+
+.editor-node-wrapper.is-view {
+	border: 2rpx solid #e9ecef;
+	border-radius: 12rpx;
+	background: #fff;
+}
+
+.editor-node-wrapper.cur {
+	animation: glow 800ms ease-out infinite alternate;
+	border-color: #3498db;
+	box-shadow: 0 0 0 6rpx rgba(52, 152, 219, 0.1);
+}
+
+@keyframes glow {
+	0% {
+		box-shadow: 0 0 0 6rpx rgba(52, 152, 219, 0.1);
+	}
+
+	100% {
+		box-shadow: 0 0 0 8rpx rgba(52, 152, 219, 0.2);
+	}
+}
+
+/* 删除按钮 */
+.editor-delete {
+	position: absolute;
+	z-index: 999;
+	display: flex;
+	text-align: center;
+	align-items: center;
+	justify-content: center;
+	top: -16rpx;
+	right: 16rpx;
+	color: #e74c3c;
+	background: #fff;
+	border-radius: 50%;
+	padding: 12rpx;
+	box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.15);
+	border: 2rpx solid #e9ecef;
+	transition: all 0.3s ease;
+}
+
+.editor-delete:active {
+	transform: scale(0.9);
+	background: #e74c3c;
+	color: #fff;
+}
+
+.editor-delete .iconfont {
+	padding: 0;
+	font-size: 24rpx;
+}
+
+/* 文本域 */
+.editor-wrapper .editor-node-wrapper .editor-textarea {
+	margin: 0;
+	display: block;
+	width: 100%;
+	line-height: 1.6;
+	padding: 24rpx;
+	min-height: 200rpx;
+	font-size: 28rpx;
+	color: #2c3e50;
+	background: transparent;
+	border: none;
+	outline: none;
+	resize: none;
+	box-sizing: border-box;
+}
+
+.editor-wrapper .editor-node-wrapper .editor-textarea::placeholder {
+	color: #95a5a6;
+}
+
+/* 图片区域 */
+.editor-images {
+	display: flex;
+	flex-direction: row;
+	flex-wrap: wrap;
+	width: 100%;
+	border: 2rpx solid #e9ecef;
+	background: #fafbfc;
+	padding: 24rpx;
+	min-height: 120rpx;
+	border-radius: 12rpx;
+	box-sizing: border-box;
+}
+
+.editor-images .item-image {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	margin: 8rpx;
+	width: 160rpx;
+	height: 160rpx;
+	box-sizing: border-box;
+	border-radius: 12rpx;
+	overflow: hidden;
+	box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.1);
+	transition: all 0.3s ease;
+}
+
+.editor-images .item-image:active {
+	transform: scale(0.95);
+}
+
+.editor-images .editor-images-add {
+	border: 2rpx dashed #c0c4cc;
+	color: #95a5a6;
+	background: #fff;
+	transition: all 0.3s ease;
+}
+
+.editor-images .editor-images-add:active {
+	border-color: #3498db;
+	color: #3498db;
+	background: rgba(52, 152, 219, 0.05);
+}
+
+.editor-image {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+/* 响应式设计 */
+@media (max-width: 750rpx) {
+	.editor-wrapper {
+		padding: 16rpx;
+	}
+	
+	.editor-images {
+		padding: 16rpx;
+	}
+	
+	.editor-images .item-image {
+		width: 140rpx;
+		height: 140rpx;
+		margin: 6rpx;
+	}
+}

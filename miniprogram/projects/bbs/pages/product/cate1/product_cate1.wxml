@@ -1,0 +1,31 @@
+<view class="main">
+
+	<view wx:if="{{!isLoad}}" class="margin-top load loading text-l load-project"></view>
+	<view wx:elif="{{cateList.length==0}}" class="text-center text-grey margin-top-xl">暂无分类展示~</view>
+	<block wx:else>
+
+		<view class="list">
+			<block wx:for="{{cateList}}" wx:key="key"> 
+				<view  bind:tap="url" data-url="../../product/index/product_index?cateId={{item.val}}&title={{item.en}}" class="item jelly-card shadow-project" data-index="{{index}}">
+					<view class="jelly-bg jelly-color-{{item.colorIndex || 0}}"></view>
+					<view class="jelly-pattern"></view>
+					<view class="jelly-content">
+						<view class="jelly-header">
+							<view class="jelly-count">{{item.cnt || 0}} 个帖子</view>
+						</view>
+						<view class="jelly-title content-cut-one">{{item.label}}</view> 
+						<view class="jelly-desc content-cut-two">{{item.obj.desc || '暂无描述'}}</view>
+					</view>
+				</view>
+			</block>
+		</view>
+
+	</block>
+</view>
+
+
+<block wx:if="{{skin.IS_SUB}}">
+	<import src="../../tpls/menu_tpl.wxml" />
+	<view style="height: 100rpx;"></view>
+	<template is="menuTpl" data="{{curMenu:'product_cate1',returnHome:false}}" />
+</block>

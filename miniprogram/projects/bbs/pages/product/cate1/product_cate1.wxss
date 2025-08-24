@@ -1,0 +1,138 @@
+ @import "../../../style/skin.wxss";
+
+ page {
+ 	background-color: #f2f2f2 !important;
+ }
+
+ .main {
+ 	padding: 30rpx 20rpx 100rpx;
+ }
+
+
+ .list {
+ 	width: 100%;
+ 	display: flex;
+ 	flex-wrap: wrap;
+ }
+
+ .list .item {
+ 	width: calc((100% - 20rpx) / 2);
+ 	padding: 0;
+ 	display: flex;
+ 	flex-direction: column;
+ 	justify-content: flex-start;
+ 	align-items: center;
+ 	background-color: #fff;
+ 	margin-bottom: 24rpx;
+ 	border-radius: 20rpx;
+ 	position: relative;
+ 	overflow: hidden;
+ 	height: 320rpx;
+ 	box-shadow: 0 8rpx 32rpx rgba(0,0,0,0.08);
+ }
+
+ .list .item .mark {
+ 	position: absolute;
+ 	top: 8rpx;
+ 	right: 10rpx;
+ 	font-size: 22rpx;
+ 	background-color: rgba(0, 0, 0, .1);
+ 	padding: 4rpx 8rpx;
+ 	color: #fff;
+ 	border-radius: 8rpx;
+ 	z-index: 9;
+ 	opacity: .8;
+ }
+
+ .list .item:nth-child(odd) {
+ 	margin-right: 20rpx;
+ }
+
+ /* 果冻卡片背景 */
+ .jelly-bg {
+ 	position: absolute;
+ 	top: 0;
+ 	left: 0;
+ 	right: 0;
+ 	bottom: 0;
+ 	opacity: 0.08;
+ 	transition: all 0.3s ease;
+ }
+
+ .jelly-pattern {
+ 	position: absolute;
+ 	top: 0;
+ 	left: 0;
+ 	right: 0;
+ 	bottom: 0;
+ 	background-image: radial-gradient(circle at 20% 80%, rgba(255,255,255,0.1) 0%, transparent 50%),
+ 					  radial-gradient(circle at 80% 20%, rgba(255,255,255,0.1) 0%, transparent 50%);
+ 	opacity: 0.6;
+ }
+
+ .jelly-card {
+ 	transition: all 0.3s ease;
+ 	cursor: pointer;
+ }
+
+ .jelly-card:active {
+ 	transform: scale(0.95);
+ 	box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.12);
+ }
+
+ .jelly-color-0 { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+ .jelly-color-1 { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+ .jelly-color-2 { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+ .jelly-color-3 { background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); }
+ .jelly-color-4 { background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); }
+ .jelly-color-5 { background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); }
+ .jelly-color-6 { background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%); }
+ .jelly-color-7 { background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%); }
+
+ /* 内容区域 */
+ .jelly-content {
+ 	position: absolute;
+ 	top: 0;
+ 	left: 0;
+ 	right: 0;
+ 	bottom: 0;
+ 	padding: 24rpx;
+ 	display: flex;
+ 	flex-direction: column;
+ 	justify-content: space-between;
+ }
+
+ /* 头部区域 */
+ .jelly-header {
+ 	display: flex;
+ 	justify-content: flex-end;
+ 	align-items: flex-start;
+ }
+
+ /* 帖子数量 */
+ .jelly-count {
+ 	font-size: 20rpx;
+ 	color: #333;
+ 	background: rgba(255,255,255,0.95);
+ 	padding: 8rpx 16rpx;
+ 	border-radius: 20rpx;
+ 	backdrop-filter: blur(10rpx);
+ 	font-weight: 500;
+ 	box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.1);
+ }
+
+ /* 标题和描述 */
+ .jelly-title {
+ 	font-size: 36rpx;
+ 	font-weight: 700;
+ 	color: #333;
+ 	margin-bottom: 12rpx;
+ 	text-align: left;
+ }
+
+ .jelly-desc {
+ 	font-size: 26rpx;
+ 	color: #666;
+ 	text-align: left;
+ 	line-height: 1.5;
+ }

@@ -1,0 +1,4 @@
+<view class="site-footer" bindtap="url" data-type="mini" data-app="wxb8a4b5e550f9c2df" data-url="/pages/home/index/home_index">
+	<view class="info {{color}}"> © {{company}} </view>
+	<view class="info margin-top-xs {{color}}">build {{time}}</view>
+</view>

@@ -1,0 +1,187 @@
+/* 现代化表单样式库 */
+
+/* 渐变背景 */
+.modern-gradient-bg {
+	background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.modern-gradient-bg-alt {
+	background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+/* 现代化卡片 */
+.modern-card {
+	background: #fff;
+	border-radius: 20rpx;
+	box-shadow: 0 8rpx 32rpx rgba(0,0,0,0.08);
+	border: none;
+	overflow: hidden;
+}
+
+.modern-shadow {
+	box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.08);
+}
+
+/* 页面头部 */
+.modern-page-header {
+	padding: 60rpx 40rpx 40rpx;
+	text-align: center;
+	color: #fff;
+}
+
+.modern-page-title {
+	font-size: 48rpx;
+	font-weight: 700;
+	margin-bottom: 16rpx;
+	text-shadow: 0 2rpx 8rpx rgba(0,0,0,0.2);
+}
+
+.modern-page-subtitle {
+	font-size: 28rpx;
+	opacity: 0.9;
+	font-weight: 400;
+}
+
+/* 表单容器 */
+.modern-form-container {
+	background: #fff;
+	border-radius: 32rpx 32rpx 0 0;
+	padding: 40rpx 0 120rpx;
+	margin-top: 20rpx;
+	box-shadow: 0 -8rpx 32rpx rgba(0,0,0,0.1);
+}
+
+/* 表单组 */
+.modern-form-group {
+	padding: 24rpx 32rpx;
+	border-bottom: 1rpx solid #f5f5f5;
+	min-height: 120rpx;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.modern-form-group:last-child {
+	border-bottom: none;
+}
+
+.modern-form-title {
+	font-size: 32rpx;
+	font-weight: 600;
+	color: #333;
+	padding-right: 24rpx;
+}
+
+.modern-form-title.must::before {
+	content: "*";
+	color: #ff4757;
+	margin-right: 8rpx;
+}
+
+/* 输入框 */
+.modern-input {
+	flex: 1;
+	font-size: 30rpx;
+	color: #333;
+	padding: 16rpx 0;
+	border: none;
+	background: transparent;
+}
+
+.modern-input::placeholder {
+	color: #999;
+}
+
+/* 按钮样式 */
+.modern-btn {
+	height: 100rpx;
+	border-radius: 50rpx;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	transition: all 0.3s ease;
+	border: none;
+	font-size: 30rpx;
+	font-weight: 600;
+}
+
+.modern-btn-primary {
+	background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+	color: #fff;
+	box-shadow: 0 8rpx 24rpx rgba(102, 126, 234, 0.4);
+}
+
+.modern-btn-primary:active {
+	transform: translateY(2rpx);
+	box-shadow: 0 4rpx 12rpx rgba(102, 126, 234, 0.3);
+}
+
+.modern-btn-secondary {
+	background: #f8f9fa;
+	color: #666;
+	border: 2rpx solid #e9ecef;
+}
+
+.modern-btn-secondary:active {
+	background: #e9ecef;
+	transform: translateY(2rpx);
+}
+
+/* 底部操作栏 */
+.modern-bottom-actions {
+	position: fixed;
+	bottom: 0;
+	left: 0;
+	right: 0;
+	padding: 20rpx 40rpx 40rpx;
+	background: #fff;
+	border-radius: 24rpx 24rpx 0 0;
+	box-shadow: 0 -4rpx 20rpx rgba(0,0,0,0.1);
+	z-index: 100;
+	display: flex;
+	gap: 20rpx;
+}
+
+/* 图标和文字 */
+.modern-btn-icon {
+	font-size: 28rpx;
+	margin-right: 8rpx;
+}
+
+.modern-btn-text {
+	font-size: 30rpx;
+	font-weight: 600;
+}
+
+/* 错误提示 */
+.modern-error {
+	color: #ff4757;
+	font-size: 24rpx;
+	padding: 8rpx 32rpx 0;
+	margin-top: -8rpx;
+}
+
+/* 响应式设计 */
+@media (max-width: 750rpx) {
+	.modern-page-header {
+		padding: 40rpx 20rpx 30rpx;
+	}
+	
+	.modern-page-title {
+		font-size: 40rpx;
+	}
+	
+	.modern-form-container {
+		padding: 30rpx 0 100rpx;
+	}
+	
+	.modern-form-group {
+		padding: 20rpx 24rpx;
+	}
+	
+	.modern-bottom-actions {
+		padding: 15rpx 20rpx 30rpx;
+	}
+}
+```
+

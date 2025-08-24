@@ -1,0 +1,8 @@
+ /**
+ * Notes: 通用常量定义
+ * Ver : CCMiniCloud Framework 2.32.1 ALL RIGHTS RESERVED BY vx0616z (wechat)
+ * Date: 09-05 04:00:00 
+ */
+module.exports = {
+ 
+}

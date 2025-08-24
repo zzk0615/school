@@ -1,0 +1,22 @@
+<view class="content-container">
+	<view class="content-card">
+		<view class="content-header">
+			<view class="content-title">内容编辑</view>
+			<view class="content-subtitle">在这里编写您的帖子内容</view>
+		</view>
+		<view class="form-group" style="width: 100%;">
+			<cmpt-editor nodeList="{{formContent}}" upDirectDir="{{upDirectDir}}" viewMode="{{true}}" style="width: 100%;" id="contentEditor"></cmpt-editor>
+		</view>
+	</view>
+</view>
+
+<view class="action-bar">
+	<view bindtap="url" data-type="back" class="action-btn cancel-btn">
+		<text class="btn-icon">✕</text>
+		<text class="btn-text">取消</text>
+	</view>
+	<view bindtap="bindSaveTap" class="action-btn save-btn">
+		<text class="btn-icon">✓</text>
+		<text class="btn-text">保存</text>
+	</view>
+</view>
