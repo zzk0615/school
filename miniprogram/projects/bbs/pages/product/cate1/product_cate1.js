@@ -21,6 +21,18 @@ Page({
 	_loadDetail: async function (e) {
 		let cateList = await CateBiz.getAllCateOptions(); 
 		
+		// 调试：打印分类数据
+		console.log('分类数据:', cateList);
+		cateList.forEach((item, index) => {
+			console.log(`分类${index}:`, item.label, 'obj:', item.obj);
+			// 检查是否有描述字段
+			if (item.obj && item.obj.desc) {
+				console.log(`分类${index}描述:`, item.obj.desc);
+			} else {
+				console.log(`分类${index}没有描述字段或描述为空`);
+			}
+		});
+		
 		// 为每个分类添加随机颜色
 		const colors = ['pink', 'blue', 'green', 'purple', 'orange', 'teal', 'indigo', 'rose'];
 		

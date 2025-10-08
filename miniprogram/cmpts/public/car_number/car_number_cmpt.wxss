@@ -36,11 +36,11 @@ root-portal {
 .car-split {
 	font-weight: bold;
 	font-size: 40rpx;
-	color: #666;
+	color: #000000;
 }
 
 .car-number .item {
-	border: 2rpx solid #999;
+	border: 2rpx solid #000000;
 	border-radius: 10%;
 	padding: 10rpx 0;
 	margin: 10rpx 6rpx;
@@ -85,20 +85,22 @@ root-portal {
 }
 
 .confirm-car-number>text.distabled {
-	background-color: #f2f2f2;
-	color: #999;
+	background-color: #ffffff;
+	border: 1rpx solid #e0e0e0;
+	color: #000000;
 }
 
 .confirm-car-number.clear>text {
-	background-color: #cce6ff;
-	color: #347DFF;
+	background-color: #e1d7f0;
+	color: #6739b6;
 }
 
 .keyboard {
 	position: fixed;
 	bottom: 0;
 	/* height: 45vh; */
-	background-color: #d1d5d9;
+	background-color: #ffffff;
+	border-top: 1rpx solid #e0e0e0;
 	width: 100%;
 	left: 0;
 	z-index: 9999;
@@ -111,7 +113,8 @@ root-portal {
 .keyboard-close {
 	height: 80rpx;
 	line-height: 80rpx;
-	background-color: #f7f7f7;
+	background-color: #ffffff;
+	border-bottom: 1rpx solid #e0e0e0;
 	overflow: hidden;
 }
 

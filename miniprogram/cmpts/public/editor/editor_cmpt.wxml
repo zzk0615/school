@@ -1,9 +1,4 @@
-<view class="editor-tab" wx:if="{{viewMode}}">
-	<button catchtap="url" data-type="bool" data-url="isView" class="btn round {{!isView?'bg-blue':'bg-grey light'}}  margin-right-xs">编辑</button>
-	<button catchtap="url" data-type="bool" data-url="isView" class="btn {{isView?'bg-blue':'bg-grey light'}} round">预览</button>
-</view>
-
-<view enableBackToTop scrollY class="editor-wrapper" style="min-height: 400px;{{viewMode?'margin-top:50rpx':''}}">
+<view enableBackToTop scrollY class="editor-wrapper" style="min-height: 400px;{{viewMode?'margin-top:20rpx':''}}">
 	<block wx:for="{{nodeList}}" wx:for-item="node" wx:key="index">
 		<view class="editor-node-wrapper {{cur==index?'cur':''}} {{isView?'is-view':''}}">
 			<textarea disabled="{{isView}}" id="editor-node-{{index}}" wx:if="{{node.type==='text'}}" auto-height="true" cursor-spacing="60" bindinput="bindTextareaInput" class="editor-textarea" data-idx="{{index}}" maxlength="-1" value="{{node.val}}"></textarea>

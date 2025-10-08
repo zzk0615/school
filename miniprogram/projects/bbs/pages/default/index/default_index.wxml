@@ -51,7 +51,7 @@
 			</view>
 			<view class="menu">
 				<view class="item" style="width:16.67%" wx:for="{{userList}}" wx:key="k">
-					<image mode="aspectFill" class="loading" lazy-load="{{true}}" src="{{item.USER_PIC}}" />
+					<image mode="aspectFill" class="loading" lazy-load="{{true}}" src="{{item.USER_PIC}}" key="{{forceRefresh}}_{{index}}" binderror="onImageError" data-index="{{index}}" />
 					<text class="text-cut" style="font-size: 22rpx;">{{item.USER_NAME}}</text>
 				</view>
 			</view>

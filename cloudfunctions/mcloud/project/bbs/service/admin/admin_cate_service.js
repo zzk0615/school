@@ -86,6 +86,15 @@ class AdminCateService extends BaseProjectAdminService {
 		order,
 		forms
 	}) {
+		// 从表单中提取描述信息
+		let desc = '';
+		if (forms && Array.isArray(forms)) {
+			let descField = dataUtil.getDataByKey(forms, 'mark', 'desc');
+			if (descField) {
+				desc = descField.val || '';
+			}
+		}
+
 		let data = {
 			CATE1_TITLE: title,
 			CATE1_ORDER: order,
@@ -93,7 +102,9 @@ class AdminCateService extends BaseProjectAdminService {
 			CATE1_STATUS: 1,
 			CATE1_VOUCH: 0,
 			CATE1_CNT: 0,
-			CATE1_OBJ: {}
+			CATE1_OBJ: {
+				desc: desc
+			}
 		};
 
 		return await Cate1Model.insert(data);
@@ -114,10 +125,22 @@ class AdminCateService extends BaseProjectAdminService {
 		order,
 		forms }) {
 
+		// 从表单中提取描述信息
+		let desc = '';
+		if (forms && Array.isArray(forms)) {
+			let descField = dataUtil.getDataByKey(forms, 'mark', 'desc');
+			if (descField) {
+				desc = descField.val || '';
+			}
+		}
+
 		let data = {
 			CATE1_TITLE: title,
 			CATE1_ORDER: order,
-			CATE1_FORMS: forms
+			CATE1_FORMS: forms,
+			CATE1_OBJ: {
+				desc: desc
+			}
 		};
 
 		await Cate1Model.edit(id, data);
@@ -127,11 +150,60 @@ class AdminCateService extends BaseProjectAdminService {
 		id,
 		hasImageForms
 	}) {
+		// 从表单中提取描述信息
+		let desc = '';
+		if (hasImageForms && Array.isArray(hasImageForms)) {
+			let descField = dataUtil.getDataByKey(hasImageForms, 'mark', 'desc');
+			if (descField) {
+				desc = descField.val || '';
+			}
+		}
+
 		let data = {
-			CATE1_FORMS: hasImageForms
+			CATE1_FORMS: hasImageForms,
+			CATE1_OBJ: {
+				desc: desc
+			}
 		};
 
 		await Cate1Model.edit(id, data);
+	}
+
+	// 更新现有分类的OBJ字段
+	async updateCate1Obj() {
+		let cate1List = await Cate1Model.getAll({}, '*');
+		
+		console.log('开始更新分类OBJ字段，共' + cate1List.length + '条记录');
+		
+		for (let k in cate1List) {
+			let cate1 = cate1List[k];
+			let forms = cate1.CATE1_FORMS;
+			
+			console.log('处理分类:', cate1.CATE1_TITLE, '表单:', forms);
+			
+			// 从表单中提取描述信息
+			let desc = '';
+			if (forms && Array.isArray(forms)) {
+				let descField = dataUtil.getDataByKey(forms, 'mark', 'desc');
+				if (descField) {
+					desc = descField.val || '';
+					console.log('提取到描述:', desc);
+				}
+			}
+
+			// 更新OBJ字段
+			let data = {
+				CATE1_OBJ: {
+					desc: desc
+				}
+			};
+
+			console.log('更新数据:', data);
+			await Cate1Model.edit(cate1._id, data);
+			console.log('分类', cate1.CATE1_TITLE, '更新完成');
+		}
+		
+		return cate1List.length;
 	}
 	/************** 分类1 END ********************* */
 
@@ -201,6 +273,15 @@ class AdminCateService extends BaseProjectAdminService {
 		order,
 		forms
 	}) {
+		// 从表单中提取描述信息
+		let desc = '';
+		if (forms && Array.isArray(forms)) {
+			let descField = dataUtil.getDataByKey(forms, 'mark', 'desc');
+			if (descField) {
+				desc = descField.val || '';
+			}
+		}
+
 		let data = {
 			CATE2_TITLE: title,
 			CATE2_CATE1_ID: cate1Id,
@@ -208,7 +289,9 @@ class AdminCateService extends BaseProjectAdminService {
 			CATE2_FORMS: forms,
 			CATE2_STATUS: 1,
 			CATE2_CNT: 0,
-			CATE2_OBJ: {}
+			CATE2_OBJ: {
+				desc: desc
+			}
 		};
 
 		return await Cate2Model.insert(data);
@@ -230,10 +313,22 @@ class AdminCateService extends BaseProjectAdminService {
 		forms
 	}) {
 
+		// 从表单中提取描述信息
+		let desc = '';
+		if (forms && Array.isArray(forms)) {
+			let descField = dataUtil.getDataByKey(forms, 'mark', 'desc');
+			if (descField) {
+				desc = descField.val || '';
+			}
+		}
+
 		let data = {
 			CATE2_TITLE: title,
 			CATE2_ORDER: order,
-			CATE2_FORMS: forms
+			CATE2_FORMS: forms,
+			CATE2_OBJ: {
+				desc: desc
+			}
 		};
 
 		await Cate2Model.edit(id, data);
@@ -243,8 +338,20 @@ class AdminCateService extends BaseProjectAdminService {
 		id,
 		hasImageForms
 	}) {
+		// 从表单中提取描述信息
+		let desc = '';
+		if (hasImageForms && Array.isArray(hasImageForms)) {
+			let descField = dataUtil.getDataByKey(hasImageForms, 'mark', 'desc');
+			if (descField) {
+				desc = descField.val || '';
+			}
+		}
+
 		let data = {
-			CATE2_FORMS: hasImageForms
+			CATE2_FORMS: hasImageForms,
+			CATE2_OBJ: {
+				desc: desc
+			}
 		};
 
 		await Cate2Model.edit(id, data);

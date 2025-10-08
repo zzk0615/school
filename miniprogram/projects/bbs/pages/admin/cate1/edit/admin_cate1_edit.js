@@ -137,7 +137,8 @@ Page({
 					'CATE1_TITLE': data.title,
 					'CATE1_ORDER': data.order,
 					'CATE1_OBJ': {
-						'haslevel': dataHelper.getDataByKey(data.forms, 'mark', 'haslevel').val, 
+						'haslevel': dataHelper.getDataByKey(data.forms, 'mark', 'haslevel').val,
+						'desc': dataHelper.getDataByKey(data.forms, 'mark', 'desc').val || ''
 					}
 				}
 				pageHelper.modifyPrevPageListNodeObject(cate1Id, node);

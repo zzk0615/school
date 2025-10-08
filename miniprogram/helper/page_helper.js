@@ -470,6 +470,11 @@ function commListListener(that, e) {
 			that.setData({
 				sortType: e.detail.sortType,
 			});
+		
+		// 处理用户头像
+		if (e.detail.dataList && e.detail.dataList.list) {
+			that._processUserAvatars && that._processUserAvatars();
+		}
 	}
 
 }

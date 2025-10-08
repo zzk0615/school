@@ -12,7 +12,7 @@
 	--green: #39b54a;
 	--darkgreen: #0E9489;
 	--cyan: #1cbbb4;
-	--blue: #347DFF;
+	--blue: #6739b6;
 	--purple: #6739b6;
 	--mauve: #9c26b0;
 	--pink: #e03997;
@@ -30,7 +30,7 @@
 	--oliveLight: #e8f4d9;
 	--greenLight: #d7f0db;
 	--cyanLight: #d2f1f0;
-	--blueLight: #cce6ff;
+	--blueLight: #e1d7f0;
 	--purpleLight: #e1d7f0;
 	--mauveLight: #ebd4ef;
 	--pinkLight: #f9d7ea;
@@ -46,7 +46,7 @@
 	--greenShadow: rgba(48, 156, 63, 0.2);
 	--darkgreenShadow: rgba(48, 156, 63, 0.2);
 	--cyanShadow: rgba(28, 187, 180, 0.2);
-	--blueShadow: rgba(0, 102, 204, 0.2);
+	--blueShadow: rgba(88, 48, 156, 0.2);
 	--purpleShadow: rgba(88, 48, 156, 0.2);
 	--mauveShadow: rgba(133, 33, 150, 0.2);
 	--pinkShadow: rgba(199, 50, 134, 0.2);
@@ -55,9 +55,9 @@
 	--grayShadow: rgba(114, 130, 138, 0.2);
 	--blackShadow: rgba(26, 26, 26, 0.2);
 
-	background-color: var(--ghostWhite);
+	background-color: #ffffff;
 	font-size: 28rpx;
-	color: var(--black);
+	color: #000000;
 	font-family: Helvetica Neue, Helvetica, sans-serif;
 
 	/*苹果手机安全区域*/

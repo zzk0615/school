@@ -190,6 +190,17 @@ class AdminCateController extends BaseProjectAdminController {
 		let service = new AdminCateService();
 		return await service.updateCate1Forms(input);
 	}
+
+	async updateCate1Obj() {
+		await this.isAdmin();
+
+		let service = new AdminCateService();
+		let count = await service.updateCate1Obj();
+
+		this.logOther('更新了分类OBJ字段，共' + count + '条记录');
+
+		return { count };
+	}
 	/************** 分类1 END ********************* */
 
 	/************** 分类2 BEGIN ********************* */

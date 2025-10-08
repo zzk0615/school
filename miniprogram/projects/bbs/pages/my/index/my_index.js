@@ -71,7 +71,26 @@ Page({
 
 		this.setData({
 			user
-		})
+		});
+
+		// 处理用户头像
+		this._processUserAvatar();
+	},
+
+	/**
+	 * 处理用户头像，将云存储fileID转换为临时访问URL
+	 */
+	async _processUserAvatar() {
+		try {
+			if (this.data.user) {
+				await cloudHelper.processUserAvatar(this.data.user);
+				this.setData({
+					user: this.data.user
+				});
+			}
+		} catch (e) {
+			console.error('处理用户头像失败:', e);
+		}
 	},
 
 	/**

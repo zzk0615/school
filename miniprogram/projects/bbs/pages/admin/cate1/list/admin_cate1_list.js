@@ -248,5 +248,23 @@ Page({
 		})
 
 
+	},
+
+	bindUpdateObj: async function () {
+		if (!AdminBiz.isAdmin(this)) return;
+
+		let callback = async () => {
+			try {
+				await cloudHelper.callCloudSumbit('admin/cate1_update_obj', {}).then(res => {
+					pageHelper.showSuccToast('更新成功，共更新' + res.data.count + '条记录');
+					// 刷新列表
+					this.selectComponent('#cmpt-comm-list').refresh();
+				});
+			} catch (err) {
+				console.log(err);
+			}
+		}
+
+		pageHelper.showConfirm('确认更新所有分类的描述字段？这将从表单中提取描述信息并更新到OBJ字段中。', callback);
 	}
 })

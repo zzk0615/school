@@ -7,7 +7,6 @@
 }
 
 .main .upside {
-	background-color: #77b0fa;
 	height: 380rpx;
 	width: 100%;
 	display: flex;

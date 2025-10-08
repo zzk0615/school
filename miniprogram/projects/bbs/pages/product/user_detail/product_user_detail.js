@@ -114,6 +114,33 @@ Page({
 	},
 
 	/**
+	 * 处理用户头像，将云存储fileID转换为临时访问URL
+	 */
+	async _processUserAvatars() {
+		try {
+			// 处理用户详情头像
+			if (this.data.user) {
+				await cloudHelper.processUserAvatar(this.data.user);
+				this.setData({
+					user: this.data.user
+				});
+			}
+
+			// 处理产品列表中的用户头像
+			if (this.data.dataList && this.data.dataList.list) {
+				const processedList = await cloudHelper.processUserAvatarsInList(this.data.dataList.list, 'user');
+				
+				// 更新页面数据
+				this.setData({
+					'dataList.list': processedList
+				});
+			}
+		} catch (e) {
+			console.error('处理用户头像失败:', e);
+		}
+	},
+
+	/**
 	 * 用户点击右上角分享
 	 */
 	onShareAppMessage: function () {

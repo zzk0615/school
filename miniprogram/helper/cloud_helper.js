@@ -455,6 +455,197 @@ async function transTempPicOne(img, dir, id, isCheck = true) {
 
 }
 
+// 默认头像配置
+const DEFAULT_AVATAR = '/projects/bbs/images/no.jpg';
+
+/**
+ * 处理用户头像，将云存储fileID转换为临时访问URL
+ * @param {Object} user 用户对象
+ * @returns {Promise<Object>} 处理后的用户对象
+ */
+async function processUserAvatar(user) {
+	try {
+		console.log('processUserAvatar 开始处理:', user);
+		if (user && user.USER_PIC && typeof user.USER_PIC === 'string' && user.USER_PIC.indexOf('cloud://') === 0) {
+			console.log('检测到云存储头像:', user.USER_PIC);
+			try {
+				const res = await wx.cloud.getTempFileURL({ fileList: [user.USER_PIC] });
+				console.log('获取临时URL结果:', res);
+				
+				// 检查返回结果
+				if (res && res.fileList && Array.isArray(res.fileList) && res.fileList[0]) {
+					const fileResult = res.fileList[0];
+					console.log('文件处理结果:', fileResult);
+					console.log('文件状态:', fileResult?.status);
+					console.log('临时URL:', fileResult?.tempFileURL);
+					
+					// 检查文件处理结果
+					if (fileResult.status === 0 && fileResult.tempFileURL) {
+						// 成功获取临时URL
+						user.USER_PIC = fileResult.tempFileURL;
+						console.log('头像URL已更新为:', user.USER_PIC);
+					} else {
+						// 处理失败，记录错误信息
+						console.error('获取临时URL失败:', fileResult);
+						console.error('状态码:', fileResult?.status);
+						console.error('错误信息:', fileResult?.errMsg);
+						// 设置为默认头像
+						user.USER_PIC = DEFAULT_AVATAR;
+						console.log('已设置为默认头像:', user.USER_PIC);
+					}
+				} else {
+					console.error('getTempFileURL返回结果格式异常:', res);
+					user.USER_PIC = DEFAULT_AVATAR;
+					console.log('已设置为默认头像:', user.USER_PIC);
+				}
+			} catch (error) {
+				console.error('获取临时URL时发生错误:', error);
+				user.USER_PIC = DEFAULT_AVATAR;
+				console.log('已设置为默认头像:', user.USER_PIC);
+			}
+		} else {
+			console.log('不是云存储头像或头像为空:', user?.USER_PIC);
+		}
+		return user;
+	} catch (e) {
+		console.error('处理用户头像失败:', e);
+		return user;
+	}
+}
+
+/**
+ * 处理列表中的用户头像
+ * @param {Array} list 列表数据
+ * @param {string} userPath 用户对象在列表项中的路径，默认为'user'
+ * @returns {Promise<Array>} 处理后的列表
+ */
+async function processUserAvatarsInList(list, userPath = 'user') {
+	try {
+		console.log('processUserAvatarsInList 开始处理列表:', list?.length, '项, userPath:', userPath);
+		if (!Array.isArray(list)) return list;
+		
+		const cloudIds = [];
+		const cloudIdx = [];
+		
+		// 收集所有云存储的用户头像
+		for (let i = 0; i < list.length; i++) {
+			const item = list[i];
+			let user;
+			
+			// 处理不同的路径情况
+			if (!userPath || userPath === '') {
+				// 如果路径为空，直接使用item作为用户对象
+				user = item;
+			} else {
+				// 否则按照路径查找用户对象
+				user = userPath.split('.').reduce((obj, key) => obj && obj[key], item);
+			}
+			
+			if (user && user.USER_PIC && typeof user.USER_PIC === 'string' && user.USER_PIC.indexOf('cloud://') === 0) {
+				console.log(`第${i}项检测到云存储头像:`, user.USER_PIC);
+				cloudIds.push(user.USER_PIC);
+				cloudIdx.push(i);
+			}
+		}
+		
+		console.log('需要处理的云存储头像数量:', cloudIds.length);
+		
+		// 如果有云存储的头像，获取临时访问URL
+		if (cloudIds.length > 0) {
+			let res;
+			try {
+				res = await wx.cloud.getTempFileURL({ fileList: cloudIds });
+				console.log('批量获取临时URL结果:', res);
+			} catch (error) {
+				console.error('获取临时URL时发生错误:', error);
+				// 如果批量获取失败，尝试逐个获取
+				console.log('尝试逐个获取临时URL...');
+				for (let j = 0; j < cloudIdx.length; j++) {
+					const idx = cloudIdx[j];
+					const item = list[idx];
+					let user;
+					
+					if (!userPath || userPath === '') {
+						user = item;
+					} else {
+						user = userPath.split('.').reduce((obj, key) => obj && obj[key], item);
+					}
+					
+					if (user && user.USER_PIC && user.USER_PIC.indexOf('cloud://') === 0) {
+						try {
+							const singleRes = await wx.cloud.getTempFileURL({ fileList: [user.USER_PIC] });
+							console.log(`第${idx}项单独获取结果:`, singleRes);
+							
+							if (singleRes && singleRes.fileList && singleRes.fileList[0] && 
+								singleRes.fileList[0].status === 0 && singleRes.fileList[0].tempFileURL) {
+								user.USER_PIC = singleRes.fileList[0].tempFileURL;
+								console.log(`第${idx}项头像URL已更新为:`, user.USER_PIC);
+							} else {
+								console.error(`第${idx}项单独获取失败:`, singleRes);
+								user.USER_PIC = DEFAULT_AVATAR;
+								console.log(`第${idx}项已设置为默认头像:`, user.USER_PIC);
+							}
+						} catch (singleError) {
+							console.error(`第${idx}项单独获取时发生错误:`, singleError);
+							user.USER_PIC = DEFAULT_AVATAR;
+							console.log(`第${idx}项已设置为默认头像:`, user.USER_PIC);
+						}
+					}
+				}
+				return list;
+			}
+			
+			// 检查返回结果并处理每个文件
+			if (res && res.fileList && Array.isArray(res.fileList)) {
+				console.log('fileList详细信息:', res.fileList);
+				for (let j = 0; j < cloudIdx.length; j++) {
+					const idx = cloudIdx[j];
+					const item = list[idx];
+					let user;
+					
+					// 处理不同的路径情况
+					if (!userPath || userPath === '') {
+						// 如果路径为空，直接使用item作为用户对象
+						user = item;
+					} else {
+						// 否则按照路径查找用户对象
+						user = userPath.split('.').reduce((obj, key) => obj && obj[key], item);
+					}
+					
+					if (user) {
+						const fileResult = res.fileList[j];
+						console.log(`第${idx}项文件结果:`, fileResult);
+						console.log(`第${idx}项文件状态:`, fileResult?.status);
+						console.log(`第${idx}项临时URL:`, fileResult?.tempFileURL);
+						
+						// 检查文件处理结果
+						if (fileResult && fileResult.status === 0 && fileResult.tempFileURL) {
+							// 成功获取临时URL
+							user.USER_PIC = fileResult.tempFileURL;
+							console.log(`第${idx}项头像URL已更新为:`, user.USER_PIC);
+						} else {
+							// 处理失败，记录错误信息
+							console.error(`第${idx}项获取临时URL失败:`, fileResult);
+							console.error(`第${idx}项状态码:`, fileResult?.status);
+							console.error(`第${idx}项错误信息:`, fileResult?.errMsg);
+							// 设置为默认头像
+							user.USER_PIC = DEFAULT_AVATAR;
+							console.log(`第${idx}项已设置为默认头像:`, user.USER_PIC);
+						}
+					}
+				}
+			} else {
+				console.error('getTempFileURL返回结果格式异常:', res);
+			}
+		}
+		
+		return list;
+	} catch (e) {
+		console.error('处理列表用户头像失败:', e);
+		return list;
+	}
+}
+
 module.exports = {
 	CODE,
 	dataList,
@@ -467,5 +658,7 @@ module.exports = {
 	transCoverTempPics,
 	transFormsTempPics,
 	getTempFileURLOne,
-	transTempPicOne
+	transTempPicOne,
+	processUserAvatar,
+	processUserAvatarsInList
 }

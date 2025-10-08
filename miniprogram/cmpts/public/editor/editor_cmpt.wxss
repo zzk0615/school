@@ -1,4 +1,4 @@
-/* 编辑器标签页 */
+/* 编辑器标签页 - 居中优化 */
 .editor-tab {
 	width: 100%;
 	display: flex;
@@ -8,10 +8,57 @@
 	top: 0;
 	z-index: 999;
 	line-height: 3;
-	height: 70rpx;
+	height: 80rpx;
 	margin-top: 40rpx;
-	background: #fff;
-	border-bottom: 1rpx solid #e9ecef;
+	background: rgba(255, 255, 255, 0.95);
+	backdrop-filter: blur(10rpx);
+	border-bottom: 1rpx solid rgba(233, 236, 239, 0.3);
+	padding: 0 32rpx;
+}
+
+.editor-tab .btn {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	height: 56rpx;
+	padding: 0 32rpx;
+	border-radius: 12rpx;
+	font-size: 26rpx;
+	font-weight: 500;
+	transition: all 0.3s ease;
+	margin: 0 8rpx;
+	border: 2rpx solid transparent;
+	text-align: center;
+}
+
+.editor-tab .btn.round {
+	border-radius: 12rpx;
+}
+
+.editor-tab .btn.bg-blue {
+	background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+	color: #fff;
+	border-color: #3498db;
+	box-shadow: 0 4rpx 12rpx rgba(52, 152, 219, 0.3);
+}
+
+.editor-tab .btn.bg-grey.light {
+	background: #f8f9fa;
+	color: #6c757d;
+	border-color: #e9ecef;
+}
+
+.editor-tab .btn:active {
+	transform: scale(0.95);
+}
+
+.editor-tab .btn.bg-blue:active {
+	background: linear-gradient(135deg, #2980b9 0%, #1f5f8b 100%);
+	box-shadow: 0 2rpx 8rpx rgba(52, 152, 219, 0.4);
+}
+
+.editor-tab .btn.bg-grey.light:active {
+	background: #e9ecef;
 }
 
 .editor-tab .item.cur::after {
@@ -211,6 +258,18 @@
 
 /* 响应式设计 */
 @media (max-width: 750rpx) {
+	.editor-tab {
+		padding: 0 24rpx;
+		height: 72rpx;
+	}
+	
+	.editor-tab .btn {
+		height: 48rpx;
+		padding: 0 24rpx;
+		font-size: 24rpx;
+		margin: 0 6rpx;
+	}
+	
 	.editor-wrapper {
 		padding: 16rpx;
 	}

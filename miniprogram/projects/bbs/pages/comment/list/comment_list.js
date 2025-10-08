@@ -99,6 +99,24 @@ Page({
 		pageHelper.commListListener(this, e);
 	},
 
+	/**
+	 * 处理用户头像，将云存储fileID转换为临时访问URL
+	 */
+	async _processUserAvatars() {
+		try {
+			if (!this.data.dataList || !this.data.dataList.list) return;
+			
+			const processedList = await cloudHelper.processUserAvatarsInList(this.data.dataList.list, 'user');
+			
+			// 更新页面数据
+			this.setData({
+				'dataList.list': processedList
+			});
+		} catch (e) {
+			console.error('处理用户头像失败:', e);
+		}
+	},
+
 	bindLikeCommentTap: async function (e) {
 		let idx = pageHelper.dataset(e, 'idx');
 		let id = pageHelper.dataset(e, 'id');

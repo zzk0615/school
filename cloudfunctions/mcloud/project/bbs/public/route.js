@@ -102,6 +102,7 @@ module.exports = {
 	'admin/cate1_sort': 'admin/admin_cate_controller@sortCate1',
 	'admin/cate1_vouch': 'admin/admin_cate_controller@vouchCate1',
 	'admin/cate1_update_forms': 'admin/admin_cate_controller@updateCate1Forms',
+	'admin/cate1_update_obj': 'admin/admin_cate_controller@updateCate1Obj',
 
 	'admin/cate2_list': 'admin/admin_cate_controller@getAdminCate2List',
 	'admin/cate2_insert': 'admin/admin_cate_controller@insertCate2',

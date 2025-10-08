@@ -1,8 +1,9 @@
 <block wx:if="{{isAdmin}}">
-	<cmpt-comm-list source='admin' type="admin-cate1-list" search="{{search}}" _menus="{{sortMenus}}" _items="{{sortItems}}" route="admin/cate1_list" isTotalMenu="{{true}}" topBottom="120" placeholder="搜索" returnUrl='/pages/admin/cate/admin_cate1_list' bind:list="myCommListListener">
+	<cmpt-comm-list id="cmpt-comm-list" source='admin' type="admin-cate1-list" search="{{search}}" _menus="{{sortMenus}}" _items="{{sortItems}}" route="admin/cate1_list" isTotalMenu="{{true}}" topBottom="120" placeholder="搜索" returnUrl='/pages/admin/cate/admin_cate1_list' bind:list="myCommListListener">
 
 		<view slot="searchEnd">
 			<button bindtap="url" data-url="../add/admin_cate1_add" class="btn radius bg-admin margin-right-s"><text class="icon-roundadd margin-right-xxs"></text>添加一级分类</button>
+			<button bindtap="bindUpdateObj" class="btn radius bg-orange margin-right-s"><text class="icon-refresh margin-right-xxs"></text>更新描述字段</button>
 		</view>
 
 		<!-- List Begin -->

@@ -19,7 +19,7 @@
 	<view class="form-group arrow" id="formCateId">
 		<view class="title must">分类</view>
 		<cmpt-picker-multi style="flex:1" id="cate-picker" isSlot="{{true}}" steps="2" sourceData="{{cateIdOptions}}" bind:select="bindCateIdCmpt" data-type="picker" data-item="formCateId" itemMulti="{{formCateId}}">
-			<view class="form-text" style="flex:1;text-align: right;">{{cateName}}</view>
+			<view class="form-text" style="flex:1;text-align: center;">{{cateName}}</view>
 		</cmpt-picker-multi>
 	</view>
 	<view wx:if="{{formCateIdFocus}}" class="hint-desc error">{{formCateIdFocus}}</view>

@@ -1,6 +1,7 @@
 const ProjectBiz = require('../../../biz/project_biz.js');
 const pageHelper = require('../../../../../helper/page_helper.js');
 const CateBiz = require('../../../biz/cate_biz.js')
+const cloudHelper = require('../../../../../helper/cloud_helper.js');
 
 Page({
 
@@ -92,6 +93,24 @@ Page({
 
 	bindCommListCmpt: function (e) {
 		pageHelper.commListListener(this, e);
+	},
+
+	/**
+	 * 处理用户头像，将云存储fileID转换为临时访问URL
+	 */
+	async _processUserAvatars() {
+		try {
+			if (!this.data.dataList || !this.data.dataList.list) return;
+			
+			const processedList = await cloudHelper.processUserAvatarsInList(this.data.dataList.list, 'user');
+			
+			// 更新页面数据
+			this.setData({
+				'dataList.list': processedList
+			});
+		} catch (e) {
+			console.error('处理用户头像失败:', e);
+		}
 	},
 
 	/**

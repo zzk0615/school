@@ -56,6 +56,36 @@ Page({
 			product,
 		});
 
+		// 处理用户头像
+		this._processUserAvatars();
+	},
+
+	/**
+	 * 处理用户头像，将云存储fileID转换为临时访问URL
+	 */
+	async _processUserAvatars() {
+		try {
+			const product = this.data.product;
+			if (!product) return;
+
+			// 处理产品作者头像
+			if (product.user) {
+				await cloudHelper.processUserAvatar(product.user);
+			}
+
+			// 处理评论列表中的用户头像
+			if (product.commentList && Array.isArray(product.commentList)) {
+				const processedCommentList = await cloudHelper.processUserAvatarsInList(product.commentList, 'user');
+				product.commentList = processedCommentList;
+			}
+
+			// 更新页面数据
+			this.setData({
+				product: product
+			});
+		} catch (e) {
+			console.error('处理用户头像失败:', e);
+		}
 	},
 
 	bindLikeCommentTap: async function (e) {
@@ -106,9 +136,8 @@ Page({
 	/**
 	 * 页面相关事件处理函数--监听用户下拉动作
 	 */
-	onPullDownRefresh: async function () {
-		await this._loadDetail();
-		wx.stopPullDownRefresh();
+	onPullDownRefresh: function () {
+
 	},
 
 	/**
@@ -118,58 +147,19 @@ Page({
 
 	},
 
-	url: function (e) {
-		pageHelper.url(e, this);
-	},
-
-	onPageScroll: function (e) {
-		// 回页首按钮
-		pageHelper.showTopBtn(e, this);
-
-	},
-
 	/**
 	 * 用户点击右上角分享
 	 */
-	onShareAppMessage: function (res) {
-		return {
-			title: this.data.product.PRODUCT_TITLE,
-			imageUrl: this.data.product.PRODUCT_OBJ.cover[0]
-		}
+	onShareAppMessage: function () {
+
+	},
+
+	url: async function (e) {
+		pageHelper.url(e, this);
 	},
 
 	bindLikeTap: async function (e) {
-		if (!await PassportBiz.loginMustCancelWin(this)) return;
-
-		try {
-
-			let params = {
-				id: this.data.id
-			}
-			let options = {
-				title: this.data.product.like ? '取消中' : '点赞中'
-			}
-			await cloudHelper.callCloudSumbit('product/like', params, options).then(res => {
-				let product = this.data.product;
-				if (res.data === true) {
-					product.like = true;
-					product.PRODUCT_LIKE_CNT++;
-					this.setData({ product });
-					pageHelper.showSuccToast('点赞成功');
-				}
-				else {
-					product.like = false;
-					product.PRODUCT_LIKE_CNT--;
-					if (product.PRODUCT_LIKE_CNT < 0) product.PRODUCT_LIKE_CNT = 0;
-					this.setData({ product });
-					pageHelper.showSuccToast('已取消');
-				}
-
-			});
-		}
-		catch (err) {
-			console.error(err);
-		}
-	}
+		await ProjectBiz.likeProduct(this, this.data.product._id, 'product');
+	},
 
 })
